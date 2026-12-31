@@ -226,13 +226,16 @@
     }
 
     async function initFirebase() {
-      if (typeof __firebase_config === 'undefined') {
-        firebaseReady = false;
-        cachedRankings = loadLocalRankings();
-        return;
-      }
-      try {
-        const firebaseConfig = JSON.parse(__firebase_config);
+     const firebaseConfig = {
+  apiKey: "AIzaSyBe87RW2dVjNg8akfgZ-2lZaqBWXZYuO-I",
+  authDomain: "young-ttani.firebaseapp.com",
+  databaseURL: "https://young-ttani-default-rtdb.firebaseio.com",
+  projectId: "young-ttani",
+  storageBucket: "young-ttani.firebasestorage.app",
+  messagingSenderId: "321445414867",
+  appId: "1:321445414867:web:7db9961fb78866db981126",
+  measurementId: "G-LZ6XWLWTZE"
+};
         const app = initializeApp(firebaseConfig);
         db = getFirestore(app);
         auth = getAuth(app);
